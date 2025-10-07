@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Inventory System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            /* Full viewport height, flexbox for centering */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            /* Background Image Styling */
+            background-image: url('https://images.unsplash.com/photo-1543286348-e77119047752?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Example image URL */
+            background-size: cover; /* Cover the entire body */
+            background-position: center; /* Center the image */
+            background-repeat: no-repeat; /* Do not repeat the image */
+            position: relative; /* Needed for overlay */
+            overflow: hidden; /* Hide scrollbar if content is taller than vh */
+        }
+
+        /* Overlay to darken background image and make text readable */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Dark overlay */
+            z-index: 0; /* Behind the card */
+        }
+
+        .card {
+            /* Apply a frosted glass effect or simply make it transparent for modern look */
+            background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white */
+            border-radius: 15px; /* More rounded corners */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Stronger, softer shadow */
+            z-index: 1; /* Bring card to front of overlay */
+            padding: 2.5rem; /* Increase padding */
+            max-width: 450px; /* Slightly wider card */
+            width: 100%; /* Ensure it takes full width up to max-width */
+            animation: fadeIn 1s ease-out forwards; /* Simple fade-in animation */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card h3 {
+            color: #343a40; /* Darker text for heading */
+            font-weight: 700; /* Bold heading */
+            margin-bottom: 1.5rem; /* More space below heading */
+        }
+
+        .form-label {
+            font-weight: 600; /* Make labels slightly bolder */
+            color: #495057; /* Darker label color */
+        }
+
+        .form-control {
+            border-radius: 8px; /* Slightly rounded input fields */
+            border: 1px solid #ced4da;
+            padding: 0.75rem 1rem; /* Increase padding in inputs */
+            box-shadow: inset 0 1px 2px rgba(0,0,0,.075); /* Subtle inner shadow */
+        }
+        .form-control:focus {
+            border-color: #80bdff;
+            box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25); /* Bootstrap primary focus ring */
+        }
+
+        .btn-primary {
+            background-color: #007bff; /* Bootstrap primary blue */
+            border-color: #007bff;
+            border-radius: 8px; /* Rounded button */
+            padding: 0.75rem 1.5rem; /* Larger button */
+            font-weight: 600; /* Bold button text */
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+            border-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card shadow-lg">
+    <h3 class="text-center mb-4">Login to Inventory System</h3> <form method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="usernameInput" class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" id="usernameInput" placeholder="Enter your username" required>
+        </div>
+
+        <div class="mb-4"> <label for="passwordInput" class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" id="passwordInput" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+</div>
+
+</body>
+</html>
